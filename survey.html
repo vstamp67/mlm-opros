@@ -1,5 +1,2170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-<head><meta charset="utf-8"><title>Опросник</title></head>
-<body><p>Файл опросника ещё не загружен.</p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опросник: что нужно MLM-предпринимателю</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='6'%20fill='%231c2327'/%3E%3Crect%20x='10'%20y='10'%20width='20'%20height='20'%20fill='%23f2b24b'/%3E%3Cpath%20d='M14%2045v-9h6v9h6v-9h6v9h6v-9h6v13H14z'%20fill='%23f5f1e8'/%3E%3Cpath%20d='M38%2010h16v16h-6V16h-4v10h-6V10z'%20fill='%23f5f1e8'/%3E%3C/svg%3E" type="image/svg+xml">
+<!--
+  КАК ПОЛЬЗОВАТЬСЯ (для владельца)
+  1. Отправьте этот файл респонденту.
+  2. Он открывает его в браузере и отвечает.
+  3. В конце опросник пытается отправить ответы на vstamp@ya.ru через
+     Airform. Если письмо не дошло, на финальном экране есть кнопка
+     «Отправить на почту» — откроется готовое письмо с ответами.
+  Telegram: ссылка ведёт в КАНАЛ, а канал не принимает сообщения.
+  Создайте бота у @BotFather, добавьте в канал «Opros» администратором
+  и заполните TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID. Тогда JSON уйдёт
+  в канал файлом автоматически. Других файлов не нужно.
+-->
+<style>
+
+  :root {
+    --paper: #f5f1e8;
+    --surface: #fffdf8;
+    --ink: #1c2327;
+    --muted: #59626d;
+    --line: #d8d0c2;
+    --accent: #a94d08;
+    --accent-bright: #f2b24b;
+    --danger: #9f1d1d;
+    --focus: rgba(169, 77, 8, 0.35);
+    --sans: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  }
+
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  [hidden] { display: none !important; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.1; }
+  h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); max-width: 18ch; }
+  h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); max-width: 26ch; }
+  p { margin: 0; }
+  a { color: inherit; }
+  code { font-family: var(--mono); font-size: 0.9em; background: rgba(28,35,39,.07); padding: .12em .3em; border-radius: 2px; }
+
+  .wrap { width: calc(100% - 32px); max-width: 960px; margin-left: auto; margin-right: auto; width: min(100% - 32px, 960px); margin-inline: auto; }
+
+  .skip-link {
+    position: absolute; left: 16px; top: -100px; z-index: 100;
+    padding: 12px 18px; background: var(--ink); color: var(--paper);
+    text-decoration: none; border-radius: 3px;
+  }
+  .skip-link:focus { top: 16px; }
+
+  /* Шапка */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 1px solid rgba(245,241,232,.16);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand-mark {
+    display: grid; place-items: center;
+    width: 34px; height: 34px;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--mono); font-size: 10px;
+    border-radius: 3px;
+  }
+  .brand-text { font-weight: 650; font-size: 14px; letter-spacing: -.01em; }
+  .brand-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #bbb4a8;
+    margin-top: 2px;
+  }
+  .progress-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-width: min(360px, 100%);
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(245,241,232,.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent-bright);
+    transition: width .25s ease;
+  }
+  .progress-text {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .06em;
+    color: #bbb4a8;
+    white-space: nowrap;
+  }
+
+  main { padding: 28px 0 64px; }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .lead { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 68ch; }
+
+  /* Вступление */
+  .intro {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 24px;
+    padding: clamp(24px, 5vw, 48px);
+    box-shadow: 0 18px 40px rgba(28,35,39,.07);
+  }
+  .intro .lead { margin-top: 16px; }
+  .intro-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: grid;
+    gap: 10px;
+    max-width: 70ch;
+  }
+  .intro-list li {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .intro-list li::before {
+    content: "";
+    width: 9px; height: 9px;
+    margin-top: 7px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  .draft-note {
+    margin-top: 20px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--accent);
+    background: rgba(169,77,8,.07);
+    font-size: 14px;
+  }
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .small { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .intro .small { margin-top: 18px; max-width: 72ch; }
+
+  /* Кнопки */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font: inherit;
+    font-weight: 620;
+    font-size: 15px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #8a3d06; border-color: #8a3d06; }
+  .btn-secondary { background: transparent; border-color: var(--ink); color: var(--ink); }
+  .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .btn.is-armed { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+  /* Форма */
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px;
+    padding: clamp(20px, 4vw, 36px);
+    box-shadow: 0 18px 40px rgba(28,35,39,.07);
+  }
+  .step { display: none; }
+  .step.is-active { display: block; }
+  .step-head { margin-bottom: 12px; }
+  .step-head .lead { margin-top: 10px; font-size: 15px; }
+
+  .q {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+    padding: 22px 0 20px;
+    min-width: 0;
+  }
+  .q:first-of-type { border-top: 0; }
+  .q legend {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 12px;
+    font-weight: 620;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .req { color: var(--accent); font-weight: 650; }
+  .hint { font-size: 13px; color: var(--muted); margin: -4px 0 10px; }
+
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 34px 11px 14px;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 15px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .opt input {
+    position: absolute;
+    width: 1px; height: 1px;
+    opacity: 0;
+  }
+  .opt span { display: block; }
+  .opt:hover { border-color: #b9afa0; }
+  .opt.is-checked {
+    border-color: var(--accent);
+    background: #fdf3e2;
+  }
+  .opt.is-checked::after {
+    content: "✓";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .opt:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .q.has-error .opt { border-color: #d7a8a8; }
+  .q.has-error legend { color: var(--danger); }
+
+  .other-wrap { margin-top: 8px; display: none; }
+  .other-wrap.is-visible { display: block; }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+  }
+  textarea { min-height: 88px; resize: vertical; }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--accent);
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+  input[aria-invalid="true"],
+  select[aria-invalid="true"],
+  textarea[aria-invalid="true"] { border-color: var(--danger); }
+
+  .scale { display: flex; gap: 8px; flex-wrap: wrap; }
+  .scale .opt {
+    flex: 1;
+    min-width: 54px;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 8px;
+  }
+  .scale .opt.is-checked::after { display: none; }
+  .scale-ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .select-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .select-grid label {
+    display: grid;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .select-grid select { font-family: var(--sans); font-size: 14px; }
+
+  .err {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--danger);
+  }
+  .err:empty { display: none; }
+  .step-error {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    background: #fbeeee;
+    border-left: 3px solid var(--danger);
+    color: var(--danger);
+    font-size: 14px;
+  }
+  .step-error:empty { display: none; }
+  .boot-error {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: #fbeeee;
+    border-left: 3px solid var(--danger);
+    color: var(--danger);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  /* Матрица функций */
+  .fn-legend {
+    margin: 8px 0 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .fn-list { border-top: 1px solid var(--line); }
+  .fn-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) auto auto minmax(120px, .8fr);
+    gap: 10px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fn-name b {
+    display: block;
+    font-size: 14px;
+    font-weight: 620;
+    line-height: 1.35;
+  }
+  .fn-name span {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .fn-scale { display: flex; gap: 4px; }
+  .pill {
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .pill input {
+    position: absolute;
+    width: 1px; height: 1px;
+    opacity: 0;
+  }
+  .pill span {
+    display: grid;
+    place-items: center;
+    width: 34px; height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pill input:checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .pill input:focus + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .fn-pay {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .fn-pay input { accent-color: var(--accent); width: 16px; height: 16px; }
+  .fn-comment { min-height: 36px; padding: 7px 9px; font-size: 13px; }
+  .fn-row.has-error { background: #fbeeee; box-shadow: inset 3px 0 0 var(--danger); }
+  .fn-row.has-error .fn-name b { color: var(--danger); }
+
+  /* Навигация */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .nav .btn { min-width: 120px; }
+  .nav .spacer { flex: 1; }
+
+  .product {
+    margin: 10px 0 22px;
+    padding: 16px 18px;
+    background: #fdf3e2;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 3px 3px 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .product b { display: block; margin-bottom: 4px; }
+
+  /* Готово */
+  .done-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 24px;
+    padding: clamp(24px, 5vw, 44px);
+    box-shadow: 0 18px 40px rgba(28,35,39,.07);
+  }
+  .done-card h2 { margin-bottom: 10px; }
+  .done-card .lead { margin-bottom: 22px; }
+  .done-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+  .done-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .link.is-armed { color: var(--danger); }
+  .json-box { margin-top: 10px; }
+  .json-box summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 14px;
+    text-underline-offset: 4px;
+  }
+  .json-box textarea {
+    width: 100%;
+    min-height: 160px;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  #send-status { margin-top: 6px; }
+
+  .site-footer {
+    padding: 20px 0 32px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea,
+    .fn-comment,
+    .select-grid select { font-size: 16px; }
+    .topbar-inner { align-items: flex-start; }
+    .progress-box { width: 100%; min-width: 0; }
+    .form-card { padding: 18px; }
+    .scale .opt { min-width: 44px; }
+    .select-grid { grid-template-columns: 1fr; }
+    .fn-row { grid-template-columns: 1fr; gap: 8px; padding: 14px 0; }
+    .fn-scale { margin-top: 2px; }
+    .fn-comment { width: 100%; }
+    .nav .btn { flex: 1; }
+    .nav .spacer { display: none; }
+    .intro-actions .btn { width: 100%; }
+    .done-actions .btn { width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
+
+  .howto {
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: #fdf3e2;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 3px 3px 0;
+  }
+  .howto .kicker { margin-bottom: 8px; }
+  .howto ol {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .howto li::marker { color: var(--accent); font-family: var(--mono); font-size: 12px; }
+
+  .q, .fn-row { scroll-margin-top: 84px; }
+  h2[tabindex="-1"]:focus { outline: none; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 80;
+    width: auto;
+    max-width: 92vw;
+    padding: 12px 16px;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+  }
+  .toast.is-visible { opacity: 1; visibility: visible; }
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Перейти к вопросам</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#main" aria-label="Контент-завод MLM — опросник">
+      <span class="brand-mark" aria-hidden="true">КЗ</span>
+      <span>
+        <span class="brand-text">Контент-завод MLM</span>
+        <span class="brand-sub">Опросник · 5–7 минут</span>
+      </span>
+    </a>
+    <div class="progress-box" id="progress-box" hidden>
+      <div class="progress-track" aria-hidden="true">
+        <span class="progress-bar" id="progress-bar"></span>
+      </div>
+      <span class="progress-text" id="progress-text" aria-live="polite">Шаг 0 из 5</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <noscript>
+    <p class="boot-error">Для работы опросника нужен JavaScript. Откройте файл в Safari, а не в предпросмотре. Если не получается — напишите на vstamp@ya.ru.</p>
+  </noscript>
+
+  <div class="boot-error" id="boot-error" hidden></div>
+
+  <section class="intro" id="intro">
+    <p class="kicker">Опрос для MLM-предпринимателей</p>
+    <h1>Что вам нужно от контента</h1>
+    <p class="lead">
+      Короткий опрос: 5–7 минут. Помогите понять, какие задачи в контенте
+      отнимают время и за что вы готовы платить. Это не продажа.
+    </p>
+
+    <div class="howto">
+      <p class="kicker">Как пользоваться</p>
+      <ol>
+        <li>Отвечайте по шагам. Выбирайте подходящий вариант; если его нет — «Другое» и напишите свой.</li>
+        <li>Можно вернуться назад. Черновик сохраняется сам.</li>
+        <li>В конце нажмите «Завершить». Если автоматическая отправка не сработает, нажмите «Отправить на почту».</li>
+      </ol>
+    </div>
+
+    <div class="draft-note" id="draft-note" hidden></div>
+    <div class="intro-actions">
+      <button class="btn btn-primary" type="button" id="start">Начать</button>
+      <button class="btn btn-secondary" type="button" id="resume" hidden>Продолжить</button>
+    </div>
+    <p class="small" id="open-hint">
+      Если кнопка «Начать» не реагирует — файл открыт в предпросмотре без
+      JavaScript. Откройте его в Safari.
+    </p>
+    <p class="small">
+      В конце ответы отправляются автору опроса. Если автоматически не
+      получится — на финальном экране будет кнопка «Отправить на почту».
+      Контакт — только по желанию и с согласия.
+    </p>
+  </section>
+
+  <form id="survey" class="form-card" novalidate hidden>
+
+    <!-- Шаг 1 -->
+    <section class="step is-active" data-step="1" data-title="О вас">
+      <div class="step-head">
+        <p class="kicker">01 · О вас</p>
+        <h2>Коротко о вашей работе</h2>
+      </div>
+
+      <fieldset class="q" data-required="true">
+        <legend>1. Как давно вы в MLM? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q1" value="до 6 месяцев"><span>до 6 месяцев</span></label>
+          <label class="opt"><input type="radio" name="q1" value="6–12 месяцев"><span>6–12 месяцев</span></label>
+          <label class="opt"><input type="radio" name="q1" value="1–3 года"><span>1–3 года</span></label>
+          <label class="opt"><input type="radio" name="q1" value="больше 3 лет"><span>больше 3 лет</span></label>
+          <label class="opt"><input type="radio" name="q1" value="пока не в MLM"><span>пока не в MLM, только изучаю</span></label>
+          <label class="opt"><input type="radio" name="q1" value="другое" data-other="q1_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q1_other" name="q1_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>2. Ваша роль <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q2" value="начинающий партнёр"><span>начинающий партнёр</span></label>
+          <label class="opt"><input type="radio" name="q2" value="действующий партнёр"><span>действующий партнёр</span></label>
+          <label class="opt"><input type="radio" name="q2" value="лидер / наставник"><span>лидер / наставник</span></label>
+          <label class="opt"><input type="radio" name="q2" value="эксперт или продуктовый партнёр"><span>эксперт или продуктовый партнёр</span></label>
+          <label class="opt"><input type="radio" name="q2" value="экс-партнёр"><span>экс-партнёр</span></label>
+          <label class="opt"><input type="radio" name="q2" value="другое" data-other="q2_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q2_other" name="q2_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>3. Есть ли у вас команда? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q3" value="только я"><span>только я</span></label>
+          <label class="opt"><input type="radio" name="q3" value="2–5 человек"><span>2–5 человек</span></label>
+          <label class="opt"><input type="radio" name="q3" value="6–20 человек"><span>6–20 человек</span></label>
+          <label class="opt"><input type="radio" name="q3" value="больше 20"><span>больше 20</span></label>
+          <label class="opt"><input type="radio" name="q3" value="команды нет"><span>команды нет</span></label>
+          <label class="opt"><input type="radio" name="q3" value="другое" data-other="q3_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q3_other" name="q3_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>4. На каком рынке вы работаете? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q4" value="Казахстан"><span>Казахстан</span></label>
+          <label class="opt"><input type="radio" name="q4" value="Россия"><span>Россия</span></label>
+          <label class="opt"><input type="radio" name="q4" value="другая страна СНГ"><span>другая страна СНГ</span></label>
+          <label class="opt"><input type="radio" name="q4" value="несколько рынков"><span>несколько рынков</span></label>
+          <label class="opt"><input type="radio" name="q4" value="другое" data-other="q4_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q4_other" name="q4_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>5. На каком языке вы публикуете? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q5" value="русский"><span>русский</span></label>
+          <label class="opt"><input type="radio" name="q5" value="казахский"><span>казахский</span></label>
+          <label class="opt"><input type="radio" name="q5" value="оба"><span>оба</span></label>
+          <label class="opt"><input type="radio" name="q5" value="другой" data-other="q5_other"><span>Другой</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q5_other" name="q5_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>6. Какие площадки вы ведёте? <span class="req">*</span></legend>
+        <p class="hint">Можно выбрать несколько.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q6" value="Instagram"><span>Instagram</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="Telegram"><span>Telegram</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="Threads"><span>Threads</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="VK"><span>VK</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="TikTok"><span>TikTok</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="YouTube"><span>YouTube</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="Одноклассники"><span>Одноклассники</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="Дзен"><span>Дзен</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="VC.ru"><span>VC.ru</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="MAX"><span>MAX</span></label>
+          <label class="opt"><input type="checkbox" name="q6" value="другая" data-other="q6_other"><span>Другая</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q6_other" name="q6_other" placeholder="Напишите площадку" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>7. Как часто вы публикуете? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q7" value="каждый день"><span>каждый день</span></label>
+          <label class="opt"><input type="radio" name="q7" value="3–5 раз в неделю"><span>3–5 раз в неделю</span></label>
+          <label class="opt"><input type="radio" name="q7" value="1–2 раза в неделю"><span>1–2 раза в неделю</span></label>
+          <label class="opt"><input type="radio" name="q7" value="реже"><span>реже</span></label>
+          <label class="opt"><input type="radio" name="q7" value="волнами"><span>волнами: неделя густо, неделя пусто</span></label>
+          <label class="opt"><input type="radio" name="q7" value="другое" data-other="q7_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q7_other" name="q7_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>8. Кто делает ваш контент? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q8" value="я сам(а)"><span>я сам(а)</span></label>
+          <label class="opt"><input type="radio" name="q8" value="я и помощник"><span>я и помощник</span></label>
+          <label class="opt"><input type="radio" name="q8" value="SMM-специалист"><span>SMM-специалист</span></label>
+          <label class="opt"><input type="radio" name="q8" value="команда или партнёры"><span>команда или партнёры</span></label>
+          <label class="opt"><input type="radio" name="q8" value="никто"><span>никто, публикую от случая к случаю</span></label>
+          <label class="opt"><input type="radio" name="q8" value="другое" data-other="q8_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q8_other" name="q8_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="nav">
+        <span></span>
+        <button class="btn btn-primary" type="button" data-next>Далее</button>
+      </div>
+    </section>
+
+    <!-- Шаг 2 -->
+    <section class="step" data-step="2" data-title="Как сейчас">
+      <div class="step-head">
+        <p class="kicker">02 · Как сейчас</p>
+        <h2>Ваш контент сегодня</h2>
+      </div>
+
+      <fieldset class="q" data-required="true">
+        <legend>9. Что для вас самое трудное? <span class="req">*</span></legend>
+        <p class="hint">Можно выбрать несколько вариантов.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q9" value="придумать идеи"><span>придумать идеи</span></label>
+          <label class="opt"><input type="checkbox" name="q9" value="написать текст"><span>написать текст</span></label>
+          <label class="opt"><input type="checkbox" name="q9" value="переделать под площадки"><span>переделать текст под разные площадки</span></label>
+          <label class="opt"><input type="checkbox" name="q9" value="найти время"><span>найти время</span></label>
+          <label class="opt"><input type="checkbox" name="q9" value="проверить, что можно говорить"><span>проверить, что можно говорить</span></label>
+          <label class="opt"><input type="checkbox" name="q9" value="оформить визуал"><span>оформить визуал</span></label>
+          <label class="opt"><input type="checkbox" name="q9" value="опубликовать вовремя"><span>опубликовать вовремя</span></label>
+          <label class="opt"><input type="checkbox" name="q9" value="понять, что сработало"><span>понять, что сработало</span></label>
+          <label class="opt"><input type="checkbox" name="q9" value="другое" data-other="q9_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q9_other" name="q9_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>10. Сколько времени в неделю уходит на контент? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q10" value="меньше 1 часа"><span>меньше 1 часа</span></label>
+          <label class="opt"><input type="radio" name="q10" value="1–3 часа"><span>1–3 часа</span></label>
+          <label class="opt"><input type="radio" name="q10" value="3–7 часов"><span>3–7 часов</span></label>
+          <label class="opt"><input type="radio" name="q10" value="7–15 часов"><span>7–15 часов</span></label>
+          <label class="opt"><input type="radio" name="q10" value="больше 15 часов"><span>больше 15 часов</span></label>
+          <label class="opt"><input type="radio" name="q10" value="другое" data-other="q10_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q10_other" name="q10_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>11. Чем вы уже пользуетесь? <span class="req">*</span></legend>
+        <p class="hint">Можно выбрать несколько.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q11" value="ChatGPT или другой AI"><span>ChatGPT или другой AI</span></label>
+          <label class="opt"><input type="checkbox" name="q11" value="Canva или другой редактор"><span>Canva или другой редактор</span></label>
+          <label class="opt"><input type="checkbox" name="q11" value="планировщик публикаций"><span>планировщик публикаций</span></label>
+          <label class="opt"><input type="checkbox" name="q11" value="таблицы и заметки"><span>таблицы и заметки</span></label>
+          <label class="opt"><input type="checkbox" name="q11" value="SMM-специалист"><span>SMM-специалист</span></label>
+          <label class="opt"><input type="checkbox" name="q11" value="шаблоны"><span>шаблоны и заготовки</span></label>
+          <label class="opt"><input type="checkbox" name="q11" value="ничем"><span>ничем</span></label>
+          <label class="opt"><input type="checkbox" name="q11" value="другое" data-other="q11_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q11_other" name="q11_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>12. Что останавливает вас от AI и программ для контента? <span class="req">*</span></legend>
+        <p class="hint">Можно выбрать несколько.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q12" value="не верю, что текст будет нормальным"><span>не верю, что текст будет нормальным</span></label>
+          <label class="opt"><input type="checkbox" name="q12" value="боюсь блокировки аккаунта"><span>боюсь блокировки аккаунта</span></label>
+          <label class="opt"><input type="checkbox" name="q12" value="сложно разбираться"><span>сложно разбираться</span></label>
+          <label class="opt"><input type="checkbox" name="q12" value="дорого"><span>дорого</span></label>
+          <label class="opt"><input type="checkbox" name="q12" value="нет времени"><span>нет времени</span></label>
+          <label class="opt"><input type="checkbox" name="q12" value="не хочу отдавать данные"><span>не хочу отдавать данные</span></label>
+          <label class="opt"><input type="checkbox" name="q12" value="не пробовал(а)"><span>не пробовал(а)</span></label>
+          <label class="opt"><input type="checkbox" name="q12" value="другое" data-other="q12_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q12_other" name="q12_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>13. Готовы ли вы править готовый текст перед публикацией? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q13" value="да, 5–10 минут на пост — нормально"><span>да, 5–10 минут на пост — нормально</span></label>
+          <label class="opt"><input type="radio" name="q13" value="да, если правки займут 1–2 минуты"><span>да, если правки займут 1–2 минуты</span></label>
+          <label class="opt"><input type="radio" name="q13" value="нет, хочу публиковать сразу"><span>нет, хочу публиковать сразу</span></label>
+          <label class="opt"><input type="radio" name="q13" value="не знаю"><span>не знаю</span></label>
+          <label class="opt"><input type="radio" name="q13" value="другое" data-other="q13_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q13_other" name="q13_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-back>Назад</button>
+        <button class="btn btn-primary" type="button" data-next>Далее</button>
+      </div>
+    </section>
+
+    <!-- Шаг 3 -->
+    <section class="step" data-step="3" data-title="Что важно и о продукте">
+      <div class="step-head">
+        <p class="kicker">03 · Что важно</p>
+        <h2>Что поможет вам на самом деле</h2>
+      </div>
+
+      <div class="product">
+        <b>Коротко о продукте</b>
+        «Контент-завод» — программа для MLM-предпринимателя. Она составляет
+        план постов на месяц, пишет тексты под разные площадки и проверяет их
+        на запрещённые формулировки. Работает на компьютере. Каждый текст вы
+        просматриваете и утверждаете сами.
+      </div>
+
+      <fieldset class="q" data-required="true">
+        <legend>14. Что для вас важнее всего в инструменте? <span class="req">*</span></legend>
+        <p class="hint">Можно выбрать несколько вариантов.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q14" value="экономия времени"><span>экономия времени</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="регулярность"><span>регулярность</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="качество текстов"><span>качество текстов</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="проверка на запреты"><span>проверка на запреты</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="поддержка всех площадок"><span>поддержка всех площадок</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="простота"><span>простота</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="цена"><span>цена</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="контроль: всё утверждаю я"><span>контроль: всё утверждаю я</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="поддержка и обучение"><span>поддержка и обучение</span></label>
+          <label class="opt"><input type="checkbox" name="q14" value="другое" data-other="q14_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q14_other" name="q14_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>15. Насколько понятно, что делает продукт? <span class="req">*</span></legend>
+        <div class="scale">
+          <label class="opt"><input type="radio" name="q15" value="1"><span>1</span></label>
+          <label class="opt"><input type="radio" name="q15" value="2"><span>2</span></label>
+          <label class="opt"><input type="radio" name="q15" value="3"><span>3</span></label>
+          <label class="opt"><input type="radio" name="q15" value="4"><span>4</span></label>
+          <label class="opt"><input type="radio" name="q15" value="5"><span>5</span></label>
+        </div>
+        <div class="scale-ends"><span>совсем непонятно</span><span>полностью понятно</span></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>16. Насколько он закрывает вашу задачу? <span class="req">*</span></legend>
+        <div class="scale">
+          <label class="opt"><input type="radio" name="q16" value="1"><span>1</span></label>
+          <label class="opt"><input type="radio" name="q16" value="2"><span>2</span></label>
+          <label class="opt"><input type="radio" name="q16" value="3"><span>3</span></label>
+          <label class="opt"><input type="radio" name="q16" value="4"><span>4</span></label>
+          <label class="opt"><input type="radio" name="q16" value="5"><span>5</span></label>
+        </div>
+        <div class="scale-ends"><span>не закрывает</span><span>закрывает полностью</span></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>17. Насколько вероятно, что вы попросите демо? <span class="req">*</span></legend>
+        <div class="scale">
+          <label class="opt"><input type="radio" name="q17" value="1"><span>1</span></label>
+          <label class="opt"><input type="radio" name="q17" value="2"><span>2</span></label>
+          <label class="opt"><input type="radio" name="q17" value="3"><span>3</span></label>
+          <label class="opt"><input type="radio" name="q17" value="4"><span>4</span></label>
+          <label class="opt"><input type="radio" name="q17" value="5"><span>5</span></label>
+        </div>
+        <div class="scale-ends"><span>не попрошу</span><span>точно попрошу</span></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="false">
+        <legend>18. Что понравилось или чего не хватает?</legend>
+        <textarea name="q18" rows="3" placeholder="Одной фразой или подробно"></textarea>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-back>Назад</button>
+        <button class="btn btn-primary" type="button" data-next>Далее</button>
+      </div>
+    </section>
+
+    <!-- Шаг 4 -->
+    <section class="step" data-step="4" data-title="Функции">
+      <div class="step-head">
+        <p class="kicker">04 · Функции</p>
+        <h2>Что вам нужно?</h2>
+        <p class="lead">
+          Оцените: 3 — очень нужно, 2 — пригодилось бы, 1 — не нужно,
+          «—» — не знаю. Отметьте «Доплатил(а)», если готовы платить отдельно.
+        </p>
+      </div>
+      <div class="fn-list" data-fn-step="4"></div>
+      <p class="step-error" aria-live="polite"></p>
+
+      <fieldset class="q" data-required="false" style="margin-top: 10px;">
+        <legend>19. Три функции, без которых вы не купите</legend>
+        <p class="hint">Можно выбрать до трёх. Если нужного нет — напишите ниже.</p>
+        <div class="select-grid">
+          <label>1<select name="top_need_1" data-fill-functions><option value="">Выберите</option><option value="затрудняюсь">Затрудняюсь</option></select></label>
+          <label>2<select name="top_need_2" data-fill-functions><option value="">Выберите</option><option value="затрудняюсь">Затрудняюсь</option></select></label>
+          <label>3<select name="top_need_3" data-fill-functions><option value="">Выберите</option><option value="затрудняюсь">Затрудняюсь</option></select></label>
+        </div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="false">
+        <legend>20. Какой функции нет в списке, но она вам нужна?</legend>
+        <textarea name="q20" rows="3" placeholder="Напишите свой вариант"></textarea>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-back>Назад</button>
+        <button class="btn btn-primary" type="button" data-next>Далее</button>
+      </div>
+    </section>
+
+    <!-- Шаг 5 -->
+    <section class="step" data-step="5" data-title="Цена и контакт">
+      <div class="step-head">
+        <p class="kicker">05 · Цена и контакт</p>
+        <h2>Последние вопросы</h2>
+      </div>
+
+      <fieldset class="q" data-required="true">
+        <legend>21. Какой формат покупки вам ближе? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q21" value="разово"><span>разово</span></label>
+          <label class="opt"><input type="radio" name="q21" value="подписка каждый месяц"><span>подписка каждый месяц</span></label>
+          <label class="opt"><input type="radio" name="q21" value="оба варианта"><span>оба варианта</span></label>
+          <label class="opt"><input type="radio" name="q21" value="не знаю"><span>не знаю</span></label>
+          <label class="opt"><input type="radio" name="q21" value="другое" data-other="q21_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q21_other" name="q21_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>22. Комфортная цена в месяц <span class="req">*</span></legend>
+        <p class="hint">В валюте вашего рынка: например, 15 000 ₽ или 75 000 ₸. Если не готовы — напишите «затрудняюсь».</p>
+        <input type="text" name="q22" placeholder="Сумма или «затрудняюсь»" data-required-field>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>23. Что может остановить вас от покупки? <span class="req">*</span></legend>
+        <p class="hint">Можно выбрать несколько.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="q23" value="цена"><span>цена</span></label>
+          <label class="opt"><input type="checkbox" name="q23" value="недоверие к качеству"><span>недоверие к качеству</span></label>
+          <label class="opt"><input type="checkbox" name="q23" value="сложность"><span>сложность</span></label>
+          <label class="opt"><input type="checkbox" name="q23" value="данные и безопасность"><span>данные и безопасность</span></label>
+          <label class="opt"><input type="checkbox" name="q23" value="нет времени"><span>нет времени</span></label>
+          <label class="opt"><input type="checkbox" name="q23" value="кажется, что мне это не нужно"><span>кажется, что мне это не нужно</span></label>
+          <label class="opt"><input type="checkbox" name="q23" value="другое" data-other="q23_other"><span>Другое</span></label>
+        </div>
+        <div class="other-wrap"><input type="text" id="q23_other" name="q23_other" placeholder="Напишите свой вариант" data-other-input></div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>24. Хотите обсудить подробнее 20 минут? <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="q24" value="да"><span>да</span></label>
+          <label class="opt"><input type="radio" name="q24" value="нет"><span>нет</span></label>
+        </div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="false" id="contact-q">
+        <legend>Контакт для связи</legend>
+        <p class="hint">Telegram, телефон или email — только если хотите поговорить. Контакт не публикуется.</p>
+        <input type="text" name="contact" placeholder="@ник, телефон или email" autocomplete="off">
+        <label class="consent" style="display:flex; gap:10px; align-items:flex-start; margin-top:10px; font-size:14px; color:var(--muted);">
+          <input type="checkbox" name="contact_consent" value="да" style="margin-top:3px; accent-color:var(--accent);">
+          <span>Согласен(на) на обработку контакта для связи по этому опросу.</span>
+        </label>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q" data-required="true">
+        <legend>Согласие на использование ответов <span class="req">*</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="research_consent" value="да"><span>Согласен(на), что обезличенные ответы будут использованы для исследования продукта.</span></label>
+        </div>
+        <p class="err" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-back>Назад</button>
+        <button class="btn btn-primary" type="button" data-finish>Завершить</button>
+      </div>
+    </section>
+  </form>
+
+  <section class="done-card" id="done" hidden>
+    <p class="kicker">Готово</p>
+    <h2>Спасибо. Ответы сохранены</h2>
+    <p class="lead" id="done-lead">
+      Ответы автоматически уходят автору опроса. Копию можно скачать ниже.
+    </p>
+    <p class="small" id="delivery-status" aria-live="polite">Отправляем ответы автору…</p>
+    <p class="small" id="done-meta"></p>
+    <div class="done-actions">
+      <button class="btn btn-primary" type="button" id="download-json">Скачать ответы (JSON)</button>
+      <button class="btn btn-secondary" type="button" id="download-csv">Скачать таблицу (CSV)</button>
+      <button class="btn btn-ghost" type="button" id="copy-json">Скопировать JSON</button>
+      <button class="btn btn-secondary" type="button" id="retry-delivery" hidden>Повторить отправку</button>
+    </div>
+    <div class="done-actions" id="manual-actions">
+      <a class="btn btn-secondary" id="email-link" href="mailto:vstamp@ya.ru">Отправить на почту</a>
+    </div>
+    <details class="json-box">
+      <summary>Показать ответы текстом</summary>
+      <textarea id="json-preview" readonly aria-label="Ответы в формате JSON"></textarea>
+    </details>
+    <p class="small" id="send-status" aria-live="polite"></p>
+    <div class="done-links">
+      <button class="link" type="button" id="edit">Изменить ответы</button>
+      <button class="link" type="button" id="restart">Начать заново</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Контент-завод MLM · опросник · v1.2</span>
+    <span>Ответы отправляются автору опроса. Контакт — только с согласия.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.onerror = function (message, source, line) {
+  var box = document.getElementById("boot-error");
+  if (box) {
+    box.removeAttribute("hidden");
+    box.textContent = "Опросник не запустился: " + message +
+      " (строка " + line + "). Откройте файл в Safari, а не в предпросмотре.";
+  }
+  return false;
+};
+window.setTimeout(function () {
+  if (window.__surveyReady) return;
+  var box = document.getElementById("boot-error");
+  if (box && box.hasAttribute("hidden")) {
+    box.removeAttribute("hidden");
+    box.textContent = "Опросник не запустился. Откройте файл в Safari " +
+      "(не в предпросмотре) и обновите страницу.";
+  }
+}, 5000);
+var startBtn = document.getElementById("start");
+if (startBtn) {
+  startBtn.addEventListener("click", function () {
+    if (window.__surveyReady) return;
+    var box = document.getElementById("boot-error");
+    if (box) {
+      box.removeAttribute("hidden");
+      box.textContent = "Кнопка не сработала: скрипт опросника не загрузился. " +
+        "Откройте файл в Safari, а не в предпросмотре.";
+    }
+  }, false);
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  // ES5-совместимость для старых Safari (например, iPhone 4s/5, iOS 9).
+  if (!Element.prototype.closest) {
+    Element.prototype.closest = function (selector) {
+      var node = this;
+      while (node && node.nodeType === 1) {
+        var match = node.matches || node.webkitMatchesSelector || node.msMatchesSelector;
+        if (match && match.call(node, selector)) return node;
+        node = node.parentNode;
+      }
+      return null;
+    };
+  }
+  if (!Array.prototype.find) {
+    Array.prototype.find = function (predicate, thisArg) {
+      for (var i = 0; i < this.length; i += 1) {
+        if (predicate.call(thisArg, this[i], i, this)) return this[i];
+      }
+      return undefined;
+    };
+  }
+
+  // ------------------------------------------------------------------
+  // Куда отправлять ответы
+  // ------------------------------------------------------------------
+  // Telegram: ссылка ниже ведёт в КАНАЛ. Канал не принимает сообщения от
+  // подписчиков, поэтому бота нужно добавить в него администратором.
+  // Создайте бота у @BotFather, добавьте в канал «Opros» как админа,
+  // вставьте токен и chat_id. chat_id видно в ответе
+  // https://api.telegram.org/bot<ТОКЕН>/getUpdates после публикации.
+  // Тогда JSON-файл уйдёт в канал автоматически.
+  // Внимание: токен виден всем, кто откроет этот файл.
+  // Если Telegram не настроен или не ответил — отправляем на почту через
+  // Airform. Если письмо не дошло, на финальном экране есть кнопка
+  // «Написать на почту»: откроется готовое письмо с ответами.
+  var TELEGRAM_BOT_TOKEN = "";
+  var TELEGRAM_CHAT_ID = "";
+  var TELEGRAM_GROUP_URL = "https://t.me/+NePrgXiOdPM4OTJi";
+  var OWNER_EMAIL = "vstamp@ya.ru";
+  var EMAIL_ENDPOINT = "https://airform.io/" + OWNER_EMAIL;
+  var DRAFT_KEY = "mlm_survey_short_draft_v1";
+  var LAST_KEY = "mlm_survey_short_last_v1";
+  var FUNCTIONS = [{
+    id: 1,
+    step: 4,
+    title: "План на месяц",
+    desc: "Темы, даты и площадки на 30 дней"
+  }, {
+    id: 2,
+    step: 4,
+    title: "Тексты под каждую площадку",
+    desc: "Один смысл в разной длине и формате"
+  }, {
+    id: 3,
+    step: 4,
+    title: "Проверка на запреты",
+    desc: "Опасные формулировки до публикации"
+  }, {
+    id: 4,
+    step: 4,
+    title: "Генератор идей и заголовков",
+    desc: "Помогает, когда нет идей"
+  }, {
+    id: 5,
+    step: 4,
+    title: "Сценарии видео и Reels",
+    desc: "Текст, раскадровка, надписи на экране"
+  }, {
+    id: 6,
+    step: 4,
+    title: "Календарь и публикация",
+    desc: "Напоминания и выход после «да»"
+  }, {
+    id: 7,
+    step: 4,
+    title: "Отчёт по темам",
+    desc: "Видно, какие темы дали отклик"
+  }, {
+    id: 8,
+    step: 4,
+    title: "Скрипты ответов в личке",
+    desc: "Помощь в разговоре после заявки"
+  }, {
+    id: 9,
+    step: 4,
+    title: "Учёт заявок и подписок",
+    desc: "Понятно, откуда пришли люди"
+  }, {
+    id: 10,
+    step: 4,
+    title: "Командный режим",
+    desc: "Несколько аккаунтов и ролей"
+  }, {
+    id: 11,
+    step: 4,
+    title: "Казахский язык",
+    desc: "Контент на двух языках"
+  }, {
+    id: 12,
+    step: 4,
+    title: "Обучение и поддержка",
+    desc: "Помощь человеком"
+  }];
+  var NEED_LABELS = {
+    3: "Очень нужно",
+    2: "Пригодилось бы",
+    1: "Не нужно",
+    0: "Не знаю"
+  };
+  var form = document.getElementById("survey");
+  var all = function all(selector, root) {
+    var nodes = (root || document).querySelectorAll(selector);
+    var out = [];
+    for (var i = 0; i < nodes.length; i += 1) out.push(nodes[i]);
+    return out;
+  };
+  var one = function one(selector, root) {
+    return (root || document).querySelector(selector);
+  };
+  function setClass(element, name, on) {
+    if (!element) return;
+    if (on) element.classList.add(name);else element.classList.remove(name);
+  }
+  function closestElement(node, selector) {
+    while (node && node.nodeType !== 1) node = node.parentNode;
+    if (!node || !node.closest) return null;
+    return node.closest(selector);
+  }
+  var intro = document.getElementById("intro");
+  var done = document.getElementById("done");
+  var progressBox = document.getElementById("progress-box");
+  var progressBar = document.getElementById("progress-bar");
+  var progressText = document.getElementById("progress-text");
+  var draftNote = document.getElementById("draft-note");
+  var startButton = document.getElementById("start");
+  var resumeButton = document.getElementById("resume");
+  var restartButton = document.getElementById("restart");
+  var doneMeta = document.getElementById("done-meta");
+  var doneLead = document.getElementById("done-lead");
+  var deliveryStatus = document.getElementById("delivery-status");
+  var retryButton = document.getElementById("retry-delivery");
+  var manualActions = document.getElementById("manual-actions");
+  var emailLink = document.getElementById("email-link");
+  var toast = document.getElementById("toast");
+  var sendStatus = document.getElementById("send-status");
+  var jsonPreview = document.getElementById("json-preview");
+  var steps = all(".step", form);
+  var totalSteps = steps.length;
+  var currentStep = 1;
+  var startedAt = 0;
+  var draftData = null;
+  var lastPayload = null;
+  var saveTimer = 0;
+  var startArmed = false;
+  var startTimer = 0;
+  var restartArmed = false;
+  var restartTimer = 0;
+  var toastTimer = 0;
+  var deliveryAttempt = 0;
+
+  // ------------------------------------------------------------------
+  // Построение функций и выпадающих списков
+  // ------------------------------------------------------------------
+  function buildFunctions() {
+    all("[data-fn-step]").forEach(function (container) {
+      var stepNumber = Number(container.dataset.fnStep);
+      FUNCTIONS.filter(function (fn) {
+        return fn.step === stepNumber;
+      }).forEach(function (fn) {
+        var row = document.createElement("div");
+        row.className = "fn-row";
+        row.dataset.fn = String(fn.id);
+        row.dataset.title = fn.title;
+        var scales = [3, 2, 1, 0].map(function (value) {
+          return '<label class="pill" title="' + NEED_LABELS[value] + '">' + '<input type="radio" name="fn' + fn.id + '_need" value="' + value + '" aria-label="' + NEED_LABELS[value] + '">' + '<span>' + (value === 0 ? "—" : value) + '</span></label>';
+        }).join("");
+        row.innerHTML = '<div class="fn-name"><b>' + fn.id + '. ' + fn.title + '</b><span>' + fn.desc + '</span></div>' + '<div class="fn-scale" role="radiogroup" aria-label="' + fn.title + ': насколько нужно">' + scales + '</div>' + '<label class="fn-pay"><input type="checkbox" name="fn' + fn.id + '_pay" value="да"><span>Доплатил(а)</span></label>' + '<input class="fn-comment" type="text" name="fn' + fn.id + '_comment" placeholder="Комментарий" aria-label="' + fn.title + ': комментарий">';
+        container.appendChild(row);
+      });
+    });
+    all("select[data-fill-functions]").forEach(function (select) {
+      var stuck = one('option[value="затрудняюсь"]', select);
+      FUNCTIONS.forEach(function (fn) {
+        var option = document.createElement("option");
+        option.value = fn.title;
+        option.textContent = fn.id + ". " + fn.title;
+        select.insertBefore(option, stuck || null);
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // «Другое»: показ и скрытие поля
+  // ------------------------------------------------------------------
+  function syncOtherFields() {
+    all("[data-other]", form).forEach(function (control) {
+      var target = document.getElementById(control.dataset.other);
+      if (!target) return;
+      var wrap = target.closest(".other-wrap");
+      var active = !!control.checked;
+      if (wrap) setClass(wrap, "is-visible", active);
+      target.disabled = !active;
+      if (!active) {
+        // значение сохраняем, чтобы не потерять случайный ввод
+        target.removeAttribute("aria-invalid");
+      }
+    });
+  }
+
+  // Safari на iPhone не поддерживает CSS :has — подсвечиваем выбор классом.
+  function syncSelected() {
+    all(".opt", form).forEach(function (label) {
+      var input = label.querySelector('input[type="radio"], input[type="checkbox"]');
+      setClass(label, "is-checked", !!(input && input.checked));
+    });
+  }
+  function safeFocus(element) {
+    if (!element) return;
+    try {
+      element.focus({
+        preventScroll: true
+      });
+    } catch (error) {
+      try {
+        element.focus();
+      } catch (ignored) {}
+    }
+  }
+  function scrollToTop(behavior) {
+    try {
+      window.scrollTo({
+        top: 0,
+        behavior: behavior || "auto"
+      });
+    } catch (error) {
+      window.scrollTo(0, 0);
+    }
+  }
+  function scrollToBlock(block) {
+    if (!block || !block.scrollIntoView) return;
+    try {
+      block.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    } catch (error) {
+      try {
+        block.scrollIntoView();
+      } catch (ignored) {}
+    }
+  }
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 5000);
+  }
+  function ensureStepBanner(step) {
+    var existing = one(".step-error", step);
+    if (existing) return existing;
+    var banner = document.createElement("p");
+    banner.className = "step-error";
+    banner.setAttribute("aria-live", "polite");
+    var head = one(".step-head", step);
+    if (head && head.parentNode) {
+      head.parentNode.insertBefore(banner, head.nextSibling);
+    } else {
+      step.insertBefore(banner, step.firstChild);
+    }
+    return banner;
+  }
+
+  // ------------------------------------------------------------------
+  // Ошибки
+  // ------------------------------------------------------------------
+  function setQuestionError(q, message, focusTarget) {
+    q.classList.add("has-error");
+    var err = one(".err", q);
+    if (err) err.textContent = message;
+    all("input, select, textarea", q).forEach(function (field) {
+      if (!field.disabled) field.setAttribute("aria-invalid", "true");
+    });
+    if (focusTarget) focusTarget.setAttribute("aria-invalid", "true");
+  }
+  function clearQuestionError(q) {
+    q.classList.remove("has-error");
+    var err = one(".err", q);
+    if (err) err.textContent = "";
+    all('[aria-invalid="true"]', q).forEach(function (field) {
+      field.removeAttribute("aria-invalid");
+    });
+  }
+  function clearAllErrors() {
+    all(".q", form).forEach(clearQuestionError);
+    all(".fn-row", form).forEach(function (row) {
+      row.classList.remove("has-error");
+    });
+    all(".step-error", form).forEach(function (item) {
+      item.textContent = "";
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Валидация шага
+  // ------------------------------------------------------------------
+  function validateStep(step, shouldFocus) {
+    var firstInvalid = null;
+    var hasError = false;
+    all(".q", step).forEach(function (q) {
+      clearQuestionError(q);
+      var required = q.dataset.required === "true";
+      var radios = all('input[type="radio"]', q).filter(function (el) {
+        return !el.disabled;
+      });
+      var checks = all('input[type="checkbox"]', q).filter(function (el) {
+        return !el.disabled;
+      });
+      var requiredFields = all("[data-required-field]", q).filter(function (el) {
+        return !el.disabled;
+      });
+      var message = "";
+      var focusTarget = null;
+      if (required) {
+        if (radios.length) {
+          var names = [];
+          radios.forEach(function (radio) {
+            if (names.indexOf(radio.name) === -1) names.push(radio.name);
+          });
+          var emptyGroup = names.find(function (name) {
+            return !radios.some(function (radio) {
+              return radio.name === name && radio.checked;
+            });
+          });
+          if (emptyGroup) {
+            message = "Ответьте на этот вопрос.";
+            focusTarget = radios.find(function (radio) {
+              return radio.name === emptyGroup;
+            });
+          }
+        }
+        if (!message && checks.length && !checks.some(function (check) {
+          return check.checked;
+        })) {
+          message = "Выберите хотя бы один вариант.";
+          focusTarget = checks[0];
+        }
+        if (!message && requiredFields.some(function (field) {
+          return !field.value.trim();
+        })) {
+          message = "Заполните поле.";
+          focusTarget = requiredFields.find(function (field) {
+            return !field.value.trim();
+          });
+        }
+      }
+      all("[data-other]", q).forEach(function (control) {
+        if (control.checked && !message) {
+          var target = document.getElementById(control.dataset.other);
+          if (target && !target.value.trim()) {
+            message = "Напишите свой вариант или выберите другой пункт.";
+            focusTarget = target;
+          }
+        }
+      });
+      var max = Number(q.dataset.max || 0);
+      if (max && !message) {
+        var checkedCount = checks.filter(function (check) {
+          return check.checked;
+        }).length;
+        if (checkedCount > max) {
+          message = "Можно выбрать не больше " + max + ".";
+          focusTarget = checks.find(function (check) {
+            return check.checked;
+          }) || checks[0];
+        }
+      }
+      if (message) {
+        hasError = true;
+        setQuestionError(q, message, focusTarget);
+        if (!firstInvalid) firstInvalid = focusTarget || one("input, select, textarea", q);
+      }
+    });
+    var fnRows = all(".fn-row", step);
+    var missingFunctions = 0;
+    fnRows.forEach(function (row) {
+      row.classList.remove("has-error");
+      var checked = one('input[type="radio"][name$="_need"]:checked', row);
+      if (!checked) {
+        row.classList.add("has-error");
+        missingFunctions += 1;
+        if (!firstInvalid) firstInvalid = one('input[type="radio"]', row);
+      }
+    });
+    var fnError = one(".step-error", step);
+    if (fnError) {
+      fnError.textContent = missingFunctions ? "Оцените все функции: 3, 2, 1 или «—». Осталось: " + missingFunctions + "." : "";
+    }
+    if (missingFunctions) hasError = true;
+
+    // Контакт нужен только для разговора — и только с согласием
+    var interview = one('input[name="q24"]:checked', step);
+    if (interview) {
+      var contact = one('input[name="contact"]', step);
+      var consent = one('input[name="contact_consent"]', step);
+      var contactQ = document.getElementById("contact-q");
+      if (contact && consent && contactQ) {
+        clearQuestionError(contactQ);
+        var contactMessage = "";
+        if (interview.value === "да" && !contact.value.trim()) {
+          contactMessage = "Оставьте контакт, чтобы можно было связаться.";
+        } else if (contact.value.trim() && !consent.checked) {
+          contactMessage = "Отметьте согласие на обработку контакта.";
+        } else if (interview.value === "да" && !consent.checked) {
+          contactMessage = "Отметьте согласие на обработку контакта.";
+        }
+        if (contactMessage) {
+          hasError = true;
+          setQuestionError(contactQ, contactMessage, contact);
+          if (!firstInvalid) firstInvalid = contact;
+        }
+      }
+    }
+    var banner = one(".step-error", step);
+    if (banner && !step.querySelector(".fn-row")) {
+      banner.textContent = hasError ? "Ответьте на выделенные вопросы выше." : "";
+    }
+    if (shouldFocus && hasError) {
+      showToast(missingFunctions ? "Оцените все функции: осталось " + missingFunctions + "." : "Ответьте на выделенные вопросы.");
+    }
+    if (shouldFocus && firstInvalid) {
+      try {
+        firstInvalid.focus();
+      } catch (error) {}
+      var block = firstInvalid.closest(".q, .fn-row");
+      if (block) scrollToBlock(block);
+    }
+    return !hasError;
+  }
+  function validateAll() {
+    for (var i = 0; i < steps.length; i += 1) {
+      if (!validateStep(steps[i], false)) {
+        showStep(Number(steps[i].dataset.step));
+        validateStep(steps[i], true);
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // ------------------------------------------------------------------
+  // Навигация
+  // ------------------------------------------------------------------
+  function showStep(number) {
+    var safe = Math.min(Math.max(Number(number) || 1, 1), totalSteps);
+    steps.forEach(function (step) {
+      setClass(step, "is-active", Number(step.dataset.step) === safe);
+    });
+    currentStep = safe;
+    if (progressBox) {
+      progressText.textContent = "Шаг " + safe + " из " + totalSteps;
+      progressBar.style.width = safe / totalSteps * 100 + "%";
+    }
+    var heading = one('h2', one('.step[data-step="' + safe + '"]'));
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      safeFocus(heading);
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollToTop(reduce ? "auto" : "smooth");
+    saveDraft();
+  }
+  function startAt(number) {
+    intro.hidden = true;
+    done.hidden = true;
+    form.hidden = false;
+    progressBox.hidden = false;
+    startedAt = Date.now();
+    showStep(number || 1);
+  }
+
+  // ------------------------------------------------------------------
+  // Сериализация и черновик
+  // ------------------------------------------------------------------
+  function collectAnswers() {
+    var answers = {};
+    all("input[name], select[name], textarea[name]", form).forEach(function (field) {
+      if (field.disabled) return;
+      if (field.type === "radio") {
+        if (field.checked) answers[field.name] = field.value;
+        return;
+      }
+      if (field.type === "checkbox") {
+        if (!field.checked) return;
+        if (!answers[field.name]) answers[field.name] = [];
+        if (answers[field.name].indexOf(field.value) === -1) {
+          answers[field.name].push(field.value);
+        }
+        return;
+      }
+      var value = field.value.trim();
+      if (value) answers[field.name] = value;
+    });
+    return answers;
+  }
+  function saveDraft() {
+    try {
+      var answers = collectAnswers();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        answers: answers,
+        step: currentStep,
+        saved_at: Date.now()
+      }));
+    } catch (error) {
+      // localStorage может быть отключён — молча продолжаем
+    }
+  }
+  function scheduleSave() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(saveDraft, 250);
+  }
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.answers || !Object.keys(parsed.answers).length) return null;
+      return parsed;
+    } catch (error) {
+      return null;
+    }
+  }
+  function applyDraft(draft) {
+    all("input[name], select[name], textarea[name]", form).forEach(function (field) {
+      var value = draft.answers[field.name];
+      if (field.type === "radio") {
+        field.checked = value === field.value;
+      } else if (field.type === "checkbox") {
+        field.checked = Array.isArray(value) && value.indexOf(field.value) !== -1;
+      } else if (value !== undefined && value !== null) {
+        field.value = value;
+      }
+    });
+    syncOtherFields();
+    syncSelected();
+  }
+  function resetFormState() {
+    form.reset();
+    clearAllErrors();
+    syncOtherFields();
+    syncSelected();
+    draftData = null;
+    lastPayload = null;
+    if (jsonPreview) jsonPreview.value = "";
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(LAST_KEY);
+    } catch (error) {
+      // ignore
+    }
+    window.clearTimeout(startTimer);
+    startArmed = false;
+    startButton.classList.remove("is-armed");
+    window.clearTimeout(restartTimer);
+    restartArmed = false;
+    restartButton.classList.remove("is-armed");
+    restartButton.textContent = "Начать заново";
+    if (toast) toast.classList.remove("is-visible");
+    startButton.textContent = "Начать";
+    resumeButton.hidden = true;
+    draftNote.hidden = true;
+  }
+
+  // ------------------------------------------------------------------
+  // Итоговые данные
+  // ------------------------------------------------------------------
+  function questionLabel(name) {
+    var field = form.querySelector('[name="' + (window.CSS && CSS.escape ? CSS.escape(name) : name) + '"]');
+    if (!field) return name;
+    var row = field.closest(".fn-row");
+    if (row) {
+      var suffix = name.slice(-5) === "_need" ? "оценка" : name.slice(-4) === "_pay" ? "доплата" : "комментарий";
+      return row.dataset.title + " — " + suffix;
+    }
+    var q = field.closest(".q");
+    if (q) {
+      var legend = q.querySelector("legend");
+      if (legend) {
+        return legend.textContent.replace(/\s*\*\s*$/, "").trim();
+      }
+    }
+    return name;
+  }
+  function buildPayload(answers) {
+    var questions = {};
+    Object.keys(answers).forEach(function (name) {
+      questions[name] = questionLabel(name);
+    });
+    return {
+      meta: {
+        survey: "Контент-завод MLM — опрос",
+        version: 1,
+        submitted_at: new Date().toISOString(),
+        duration_sec: startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0,
+        answers_count: Object.keys(answers).length
+      },
+      questions: questions,
+      answers: answers
+    };
+  }
+  function answerLines(payload) {
+    return Object.keys(payload.answers).map(function (name) {
+      var value = payload.answers[name];
+      return (payload.questions[name] || name) + ": " + (Array.isArray(value) ? value.join(" | ") : value);
+    }).join("\n");
+  }
+  function buildMailto(payload) {
+    var subject = "Ответы на опрос MLM";
+    var body = answerLines(payload) + "\n\nДата: " + new Date().toLocaleString("ru-RU") + "\nДлительность, сек: " + payload.meta.duration_sec;
+    return "mailto:" + OWNER_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  // Почта: Airform принимает обычную POST-форму и пересылает её на адрес.
+  // CORS открыт, поэтому работает и со страницы, открытой как файл.
+  function postEmail(payload) {
+    if (!EMAIL_ENDPOINT) return Promise.reject(new Error("EMAIL_ENDPOINT is empty"));
+    if (typeof XMLHttpRequest === "undefined") {
+      return Promise.reject(new Error("XMLHttpRequest is not supported"));
+    }
+    var pairs = [];
+    function add(key, value) {
+      pairs.push(encodeURIComponent(key) + "=" +
+        encodeURIComponent(value === null || value === undefined ? "" : String(value)));
+    }
+    add("_subject", "Опрос MLM: новый ответ");
+    add("Дата", new Date().toLocaleString("ru-RU"));
+    add("Длительность, сек", String(payload.meta.duration_sec));
+    add("Полей", String(payload.meta.answers_count));
+    Object.keys(payload.answers).forEach(function (name) {
+      var value = payload.answers[name];
+      add(payload.questions[name] || name, Array.isArray(value) ? value.join(" | ") : value);
+    });
+    add("JSON", JSON.stringify(payload, null, 2));
+    var body = pairs.join("&");
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", EMAIL_ENDPOINT, true);
+      xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
+      xhr.setRequestHeader("Accept", "application/json");
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) resolve(true);
+        else reject(new Error("HTTP " + xhr.status));
+      };
+      xhr.onerror = function () { reject(new Error("network")); };
+      xhr.send(body);
+    });
+  }
+
+  // Telegram: файл JSON уходит в группу через бота. Токен и chat_id
+  // задаются выше. Без них этот способ пропускается.
+  function postTelegram(payload) {
+    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+      return Promise.reject(new Error("Telegram is not configured"));
+    }
+    if (typeof fetch !== "function") {
+      return Promise.reject(new Error("fetch is not supported"));
+    }
+    if (typeof FormData !== "function" || typeof Blob !== "function") {
+      return Promise.reject(new Error("FormData is not supported"));
+    }
+    var form = new FormData();
+    form.append("chat_id", TELEGRAM_CHAT_ID);
+    form.append("caption", "Опрос MLM: новый ответ · " + new Date().toLocaleString("ru-RU"));
+    form.append("document", new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json"
+    }), "mlm_survey_" + timestamp() + ".json");
+    return fetch("https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendDocument", {
+      method: "POST",
+      body: form
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok || !data.ok) {
+          throw new Error(data.description || "HTTP " + response.status);
+        }
+        return true;
+      });
+    });
+  }
+  function showDeliveryFailure() {
+    deliveryStatus.textContent = "Автоматически отправить не удалось. Скачайте файл и отправьте его на почту.";
+    doneLead.textContent = "Ответы сохранены. Осталось отправить их автору — это можно сделать вручную.";
+    manualActions.hidden = false;
+    retryButton.hidden = false;
+  }
+  function deliver(payload) {
+    if (!payload) return;
+    deliveryAttempt += 1;
+    var attempt = deliveryAttempt;
+    retryButton.hidden = true;
+    deliveryStatus.textContent = "Отправляем ответы автору…";
+    doneLead.textContent = "Ответы автоматически уходят автору опроса. Копию можно скачать ниже.";
+    function fail() {
+      if (attempt !== deliveryAttempt) return;
+      showDeliveryFailure();
+    }
+    if (typeof Promise !== "function" || typeof XMLHttpRequest === "undefined" || navigator.onLine === false) {
+      fail();
+      return;
+    }
+    var task;
+    if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+      task = postTelegram(payload).catch(function () {
+        return postEmail(payload);
+      });
+    } else {
+      task = postEmail(payload);
+    }
+    task.then(function () {
+      if (attempt !== deliveryAttempt) return;
+      deliveryStatus.textContent = "Ответы отправлены. Если автор не получил их, нажмите «Отправить на почту».";
+      doneLead.textContent = "Копию можно скачать ниже.";
+    }).catch(fail);
+  }
+  function showDone(payload) {
+    lastPayload = payload;
+    try {
+      localStorage.setItem(LAST_KEY, JSON.stringify(payload));
+    } catch (error) {
+      // ignore
+    }
+    form.hidden = true;
+    intro.hidden = true;
+    done.hidden = false;
+    progressBox.hidden = false;
+    progressText.textContent = "Готово";
+    progressBar.style.width = "100%";
+    doneMeta.textContent = "Завершено " + new Date().toLocaleString("ru-RU") + " · сохранено полей: " + Object.keys(payload.answers).length + ".";
+    doneLead.textContent = "Ответы автоматически уходят автору опроса. Копию можно скачать ниже.";
+    deliveryStatus.textContent = "Отправляем ответы автору…";
+    retryButton.hidden = true;
+    sendStatus.textContent = "";
+    jsonPreview.value = JSON.stringify(payload, null, 2);
+    emailLink.href = buildMailto(payload);
+    var heading = one("h2", done);
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      safeFocus(heading);
+    }
+    scrollToTop("auto");
+    deliver(payload);
+  }
+
+  // ------------------------------------------------------------------
+  // Скачивание и отправка
+  // ------------------------------------------------------------------
+  function downloadFile(content, filename, type) {
+    var blob = new Blob([content], {
+      type: type
+    });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    if (link.parentNode) link.parentNode.removeChild(link);
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+  function timestamp() {
+    var now = new Date();
+    var pad = function pad(value) {
+      return ("0" + value).slice(-2);
+    };
+    return now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + "_" + pad(now.getHours()) + pad(now.getMinutes());
+  }
+  function downloadJson() {
+    if (!lastPayload) return;
+    downloadFile(JSON.stringify(lastPayload, null, 2), "mlm_survey_" + timestamp() + ".json", "application/json");
+  }
+  function csvCell(value) {
+    return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
+  }
+  function downloadCsv() {
+    if (!lastPayload) return;
+    var rows = [["field", "question", "answer"]];
+    Object.keys(lastPayload.answers).forEach(function (name) {
+      var value = lastPayload.answers[name];
+      rows.push([name, lastPayload.questions[name] || name, Array.isArray(value) ? value.join(" | ") : value]);
+    });
+    rows.push(["_submitted_at", "Дата отправки", lastPayload.meta.submitted_at]);
+    rows.push(["_duration_sec", "Длительность, сек", lastPayload.meta.duration_sec]);
+    var csv = "﻿" + rows.map(function (row) {
+      return row.map(csvCell).join(";");
+    }).join("\r\n");
+    downloadFile(csv, "mlm_survey_" + timestamp() + ".csv", "text/csv;charset=utf-8");
+  }
+  function copyJson() {
+    if (!lastPayload) return;
+    var text = JSON.stringify(lastPayload, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        sendStatus.textContent = "JSON скопирован в буфер обмена.";
+      }).catch(function () {
+        sendStatus.textContent = "Не удалось скопировать. Скачайте JSON кнопкой выше.";
+      });
+    } else {
+      sendStatus.textContent = "Буфер обмена недоступен. Скачайте JSON кнопкой выше.";
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // События
+  // ------------------------------------------------------------------
+  function handleMax(event) {
+    var target = event.target;
+    if (!target || target.type !== "checkbox" || !target.checked) return;
+    var q = target.closest(".q");
+    if (!q) return;
+    var max = Number(q.dataset.max || 0);
+    if (!max) return;
+    var checked = all('input[type="checkbox"]', q).filter(function (item) {
+      return item.checked;
+    });
+    if (checked.length > max) {
+      target.checked = false;
+    }
+  }
+  function clearErrorsFor(target) {
+    var q = target.closest(".q");
+    if (q) clearQuestionError(q);
+    if (target.name === "q24") {
+      var contactQ = document.getElementById("contact-q");
+      if (contactQ) clearQuestionError(contactQ);
+    }
+    var row = target.closest(".fn-row");
+    if (row) {
+      row.classList.remove("has-error");
+      var step = row.closest(".step");
+      var stepError = step ? one(".step-error", step) : null;
+      if (stepError) stepError.textContent = "";
+    } else {
+      var _step = target.closest(".step");
+      if (_step && !_step.querySelector(".fn-row")) {
+        var _stepError = one(".step-error", _step);
+        if (_stepError) _stepError.textContent = "";
+      }
+    }
+  }
+  function bindEvents() {
+    all("[data-other-input]", form).forEach(function (input) {
+      input.setAttribute("aria-label", "Свой вариант");
+    });
+    startButton.addEventListener("click", function () {
+      if (draftData) {
+        if (!startArmed) {
+          startArmed = true;
+          startButton.classList.add("is-armed");
+          startButton.textContent = "Точно начать заново?";
+          showToast("Нажмите ещё раз, чтобы удалить черновик.");
+          window.clearTimeout(startTimer);
+          startTimer = window.setTimeout(function () {
+            startArmed = false;
+            startButton.classList.remove("is-armed");
+            startButton.textContent = "Начать заново";
+          }, 5000);
+          return;
+        }
+        window.clearTimeout(startTimer);
+      }
+      resetFormState();
+      startAt(1);
+    });
+    resumeButton.addEventListener("click", function () {
+      if (!draftData) return;
+      applyDraft(draftData);
+      startAt(draftData.step || 1);
+    });
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
+    form.addEventListener("input", function (event) {
+      syncOtherFields();
+      syncSelected();
+      clearErrorsFor(event.target);
+      scheduleSave();
+    });
+    form.addEventListener("change", function (event) {
+      clearErrorsFor(event.target);
+      handleMax(event);
+      syncOtherFields();
+      syncSelected();
+      scheduleSave();
+    });
+    form.addEventListener("click", function (event) {
+      var next = closestElement(event.target, "[data-next]");
+      if (next) {
+        var step = one('.step[data-step="' + currentStep + '"]');
+        if (step && validateStep(step, true)) {
+          showStep(currentStep + 1);
+        }
+        return;
+      }
+      var back = closestElement(event.target, "[data-back]");
+      if (back) {
+        showStep(currentStep - 1);
+        return;
+      }
+      var finish = closestElement(event.target, "[data-finish]");
+      if (finish) {
+        if (validateAll()) {
+          var answers = collectAnswers();
+          showDone(buildPayload(answers));
+        }
+      }
+    });
+    document.getElementById("download-json").addEventListener("click", downloadJson);
+    document.getElementById("download-csv").addEventListener("click", downloadCsv);
+    document.getElementById("copy-json").addEventListener("click", copyJson);
+    retryButton.addEventListener("click", function () {
+      deliver(lastPayload);
+    });
+    document.getElementById("edit").addEventListener("click", function () {
+      done.hidden = true;
+      form.hidden = false;
+      progressBox.hidden = false;
+      showStep(1);
+    });
+    restartButton.addEventListener("click", function () {
+      if (!restartArmed) {
+        restartArmed = true;
+        restartButton.classList.add("is-armed");
+        restartButton.textContent = "Точно удалить ответы?";
+        showToast("Нажмите ещё раз, чтобы удалить ответы из этого браузера.");
+        window.clearTimeout(restartTimer);
+        restartTimer = window.setTimeout(function () {
+          restartArmed = false;
+          restartButton.classList.remove("is-armed");
+          restartButton.textContent = "Начать заново";
+        }, 5000);
+        return;
+      }
+      window.clearTimeout(restartTimer);
+      restartArmed = false;
+      restartButton.classList.remove("is-armed");
+      resetFormState();
+      intro.hidden = false;
+      form.hidden = true;
+      done.hidden = true;
+      progressBox.hidden = true;
+      scrollToTop("auto");
+      try {
+        startButton.focus();
+      } catch (error) {}
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Старт
+  // ------------------------------------------------------------------
+  function init() {
+    buildFunctions();
+    bindEvents();
+    steps.forEach(ensureStepBanner);
+    all('.q[data-required="true"] input, .q[data-required="true"] select, .q[data-required="true"] textarea', form).forEach(function (field) {
+      field.setAttribute("aria-required", "true");
+    });
+    all('.fn-row input[type="radio"]', form).forEach(function (radio) {
+      radio.setAttribute("aria-required", "true");
+    });
+    syncOtherFields();
+    syncSelected();
+    draftData = loadDraft();
+    if (draftData) {
+      var stamp = draftData.saved_at ? new Date(draftData.saved_at).toLocaleString("ru-RU") : "ранее";
+      draftNote.hidden = false;
+      draftNote.textContent = "Найден сохранённый черновик от " + stamp + ". Можно продолжить или начать заново.";
+      startButton.textContent = "Начать заново";
+      resumeButton.hidden = false;
+      resumeButton.textContent = "Продолжить с шага " + (draftData.step || 1);
+    }
+    window.__surveyReady = true;
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
 </html>
